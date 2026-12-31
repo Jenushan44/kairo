@@ -26,6 +26,14 @@ SSH uses public and private key pairs to verify identities.
 6. The client signs authentication data with its private key and the server verifies the signature with the client's public key. 
 7. If authentication succeeds, then access is granted.
 
+## SSH Agent
+
+Background service that manages private keys and generates digital signatures for SSH clients. Instead of Paramiko directly unlocking the encrypted private key, it requests a signature from the SSH agent.
+
+When a private key is registered with the SSH agent, the user provides the passphrase to unlock it and instead of Paramiko directly accessing the private key, it requests a digital signature from the agent.
+
+This allows Paramiko to authenticate without requiring the user to enter their passphrase or expose their private key to Paramiko.
+
 ## Usage in Kairo
 
 KAIRO uses Paramiko to establish SSH connections and retrieve infrastructure information from remote servers.
