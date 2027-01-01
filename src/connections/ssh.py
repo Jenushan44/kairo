@@ -2,23 +2,27 @@ import paramiko
 import os 
 from dotenv import load_dotenv
 
+load_dotenv()
+
+hostname = os.getenv("SSH_HOST")
+username = os.getenv("SSH_USERNAME")
+port = int(os.getenv("SSH_PORT"))
+
+def connect_ssh(hostname, port, username): 
+  client = paramiko.SSHClient()
+
+  # loads public host keys of trusted servers from client
+  client.load_system_host_keys()
+  client.connect(hostname=hostname, port=port, username=username)
+  return client
+
 def exec_command(client, command): 
   stdin, stdout, stderr = client.exec_command(command)
   output = stdout.read().decode('utf-8').strip()
   return output
 
-client = paramiko.SSHClient()
+client = connect_ssh(hostname, port, username)
 
-# loads public host keys of trusted servers from client
-client.load_system_host_keys()
-
-load_dotenv()
-
-host = os.getenv("SSH_HOST")
-user = os.getenv("SSH_USERNAME")
-port = int(os.getenv("SSH_PORT"))
-
-client.connect(hostname=host, port=port, username=user)
 hostname = exec_command(client, "hostname")
 cpu_count = exec_command(client, 'nproc')
 kernel = exec_command(client, 'uname -r')
