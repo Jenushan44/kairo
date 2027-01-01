@@ -17,6 +17,7 @@ def connect_ssh(hostname, port, username):
   return client
 
 def exec_command(client, command): 
+ 
   stdin, stdout, stderr = client.exec_command(command)
   output = stdout.read().decode('utf-8').strip()
   error = stderr.read().decode('utf-8').strip()
@@ -28,13 +29,14 @@ def exec_command(client, command):
 
 client = connect_ssh(hostname, port, username)
 
-hostname = exec_command(client, "hostname")
-cpu_count = exec_command(client, 'nproc')
-kernel = exec_command(client, 'uname -r')
+try: 
+  hostname = exec_command(client, "hostname")
+  cpu_count = exec_command(client, 'nproc')
+  kernel = exec_command(client, 'uname -r')
 
-print(hostname)
-print(cpu_count)
-print(kernel)
+  print(hostname)
+  print(cpu_count)
+  print(kernel)
 
-print("SSH connection successfully established")
-client.close()
+finally: 
+  client.close()
