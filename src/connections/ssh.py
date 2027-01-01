@@ -19,6 +19,11 @@ def connect_ssh(hostname, port, username):
 def exec_command(client, command): 
   stdin, stdout, stderr = client.exec_command(command)
   output = stdout.read().decode('utf-8').strip()
+  error = stderr.read().decode('utf-8').strip()
+  exit_code = stdout.channel.recv_exit_status()
+
+  if exit_code != 0: 
+    raise RuntimeError(f"Command {command} failed with exit code {exit_code}: {error}")
   return output
 
 client = connect_ssh(hostname, port, username)
