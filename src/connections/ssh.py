@@ -33,10 +33,6 @@ try:
   hostname = exec_command(client, "hostname")
   cpu_count = exec_command(client, 'nproc')
   kernel = exec_command(client, 'uname -r')
-
-  print(hostname)
-  print(cpu_count)
-  print(kernel)
-
+  
 finally: 
   client.close()
